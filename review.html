@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Customer Reviews</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: #f5f5f5;
+        padding: 40px;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: auto;
+      }
+
+      .review {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .stars {
+        color: gold;
+        font-size: 20px;
+      }
+
+      .name {
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>⭐ Customer Reviews</h1>
+
+      <div id="reviews"></div>
+    </div>
+
+    <script>
+      fetch("https://opensheet.elk.sh/YOUR_SHEET_ID/Sheet1")
+        .then((res) => res.json())
+        .then((data) => {
+          let reviewsDiv = document.getElementById("reviews");
+
+          data.forEach((review) => {
+            reviewsDiv.innerHTML += `
+            <div class="review">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>${review.Feedback}</p>
+                <p class="name">- ${review.Name}</p>
+            </div>
+        `;
+          });
+        });
+    </script>
+  </body>
+</html>
